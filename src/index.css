@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-espresso-950: #120b06;
+  --color-espresso-900: #1b1109;
+  --color-espresso-800: #2b1a0d;
+  --color-amber-glow: #f5b041;
+  --color-amber-glow-hover: #ffbe55;
+  --color-cream-50: #fbf3e8;
+  --color-cream-100: #f3e8d8;
+  --color-cream-200: #e7d9c3;
+  --color-ink-950: #17110b;
+  --color-ink-700: #4c3d2e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #f5b041;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Warm atmospheric editorial backgrounds (pure CSS — zero raster images or video) */
+.bg-editorial-hero {
+  background-color: #120b06;
+  background-image:
+    radial-gradient(62% 58% at 72% 48%, rgba(196, 118, 42, 0.42) 0%, rgba(114, 62, 18, 0.24) 36%, rgba(18, 11, 6, 0) 74%),
+    radial-gradient(45% 42% at 24% 82%, rgba(158, 86, 24, 0.26) 0%, rgba(18, 11, 6, 0) 70%),
+    linear-gradient(180deg, #160d07 0%, #120b06 100%);
+}
+
+.bg-editorial-narrative {
+  background-color: #140c06;
+  background-image:
+    radial-gradient(55% 65% at 18% 50%, rgba(176, 98, 28, 0.36) 0%, rgba(88, 44, 12, 0.18) 45%, rgba(20, 12, 6, 0) 78%),
+    radial-gradient(48% 50% at 80% 35%, rgba(138, 72, 18, 0.22) 0%, rgba(20, 12, 6, 0) 70%),
+    linear-gradient(180deg, #120b06 0%, #1b1008 55%, #140c06 100%);
+}
+
+.bg-editorial-signals {
+  background-color: #180e06;
+  background-image:
+    radial-gradient(65% 60% at 50% 90%, rgba(226, 146, 54, 0.48) 0%, rgba(140, 74, 18, 0.28) 42%, rgba(24, 14, 6, 0) 76%),
+    radial-gradient(40% 50% at 85% 20%, rgba(184, 106, 34, 0.22) 0%, rgba(24, 14, 6, 0) 70%),
+    linear-gradient(180deg, #120b06 0%, #1f1208 60%, #140c06 100%);
+}
+
+.editorial-orb {
+  background: radial-gradient(circle at 35% 30%, rgba(245, 176, 65, 0.24), rgba(110, 56, 14, 0.35) 55%, rgba(18, 11, 6, 0.92) 85%);
+  box-shadow:
+    inset 0 0 42px rgba(245, 176, 65, 0.18),
+    0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.editorial-arc {
+  border-color: rgba(245, 176, 65, 0.22);
+  background: radial-gradient(circle at 50% 0%, rgba(245, 176, 65, 0.12), rgba(24, 14, 6, 0) 68%);
+}
+
+/* Smooth GPU-composited scroll reveals & subtle ambient drift */
+.reveal-base {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-hidden {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-orb-float {
+    animation: orb-float 14s ease-in-out infinite;
+  }
+
+  .animate-orb-float-slow {
+    animation: orb-float 20s ease-in-out infinite reverse;
+  }
+
+  .animate-ready-glow {
+    animation: subtle-glow 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) scale(1.03);
+  }
+}
+
+@keyframes subtle-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(4, 120, 87, 0);
+  }
+}
